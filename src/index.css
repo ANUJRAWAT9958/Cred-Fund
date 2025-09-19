@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Credflow Brand Colors - Updated to match PRD */
+    --primary-blue: 215 100% 34%; /* Credflow Blue #004AAD */
+    --primary-indigo: 215 100% 21%; /* Indigo #002E6D */
+    --secondary-teal: 174 100% 38%; /* Vibrant Teal #00BFA6 */
+    --secondary-amber: 37 100% 64%; /* Amber #FFB547 */
+    
+    /* Neutral Palette */
+    --neutral-white: 0 0% 100%; /* White #FFFFFF */
+    --neutral-light-grey: 225 17% 97%; /* Light Grey #F5F6FA */
+    --neutral-light-teal: 174 55% 94%; /* Very light Teal tint #E6FAF7 */
+    --neutral-slate-grey: 216 13% 37%; /* Slate Grey #4A5568 */
+    --neutral-charcoal: 0 0% 10%; /* Charcoal #1A1A1A */
+    
+    /* Accent Colors */
+    --success-green: 139 64% 42%; /* Success Green #2BA84A */
+    --error-red: 354 78% 60%;
+    --info-blue: 210 79% 46%;
+    
+    /* Design System Tokens */
+    --background: var(--neutral-light-grey);
+    --foreground: var(--neutral-charcoal);
+
+    --card: var(--neutral-white);
+    --card-foreground: var(--neutral-charcoal);
+
+    --popover: var(--neutral-white);
+    --popover-foreground: var(--neutral-charcoal);
+
+    --primary: var(--primary-blue);
+    --primary-foreground: var(--neutral-white);
+
+    --secondary: var(--secondary-teal);
+    --secondary-foreground: var(--neutral-white);
+
+    --muted: var(--neutral-light-grey);
+    --muted-foreground: var(--neutral-slate-grey);
+
+    --accent: var(--secondary-amber);
+    --accent-foreground: var(--neutral-charcoal);
+
+    --destructive: var(--error-red);
+    --destructive-foreground: var(--neutral-white);
+
+    --border: 216 13% 91%;
+    --input: 216 13% 91%;
+    --ring: var(--primary-blue);
+
+    --radius: 0.5rem;
+    
+    /* Premium Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary-blue)), hsl(var(--primary-indigo)));
+    --gradient-secondary: linear-gradient(135deg, hsl(var(--secondary-teal)), hsl(var(--primary-blue)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary-indigo)), hsl(var(--primary-blue)), hsl(var(--secondary-teal)));
+    --gradient-subtle: linear-gradient(180deg, hsl(var(--neutral-white)), hsl(var(--neutral-light-grey)));
+    
+    /* Shadows */
+    --shadow-card: 0 4px 6px -1px hsl(var(--primary-blue) / 0.1);
+    --shadow-cta: 0 10px 25px -5px hsl(var(--secondary-teal) / 0.2);
+    --shadow-elevated: 0 20px 25px -5px hsl(var(--primary-blue) / 0.15);
+    
+    /* Typography Scale - Mobile First */
+    --text-hero: 2rem; /* 32px mobile, 48px+ desktop */
+    --text-headline: 1.75rem; /* 28px mobile, 36px+ desktop */
+    --text-subhead: 1.25rem; /* 20px mobile, 24px+ desktop */
+    --text-body-large: 1rem; /* 16px mobile, 18px+ desktop */
+    --text-body: 0.875rem; /* 14px mobile, 16px+ desktop */
+    
+    /* Mobile Touch Targets */
+    --touch-target: 44px; /* Minimum touch target size */
+    --mobile-padding: 1rem; /* 16px */
+    --mobile-margin: 0.75rem; /* 12px */
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+  
+  /* Mobile touch targets */
+  .min-h-touch {
+    min-height: var(--touch-target);
+  }
+  
+  .min-w-touch {
+    min-width: var(--touch-target);
+  }
+  
+  /* Smooth scrolling for mobile */
+  html {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Mobile-friendly focus styles */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid hsl(var(--secondary-teal));
+    outline-offset: 2px;
+  }
+}
